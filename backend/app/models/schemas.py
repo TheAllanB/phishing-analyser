@@ -7,6 +7,8 @@ class AnalyzeURLRequest(BaseModel):
 class AIExplanation(BaseModel):
     score: int = Field(..., description="Safety score determined by AI (0-100)")
     explanation: str = Field(..., description="Concise explanation of the verdict")
+    decision: str = Field(..., description="SAFE_TO_CLICK, CAUTION, or DO_NOT_CLICK")
+    alternatives: List[str] = Field(default=[], description="List of safe alternative URLs")
 
 class AnalysisResult(BaseModel):
     url: str

@@ -3,37 +3,54 @@ import React from 'react';
 const ExplanationSection = ({ aiAnalysis }) => {
     if (!aiAnalysis) return null;
 
+    const { decision, explanation, alternatives } = aiAnalysis;
+
+    // Determine styles based on decision
+    let decisionClass = 'nd-decision';
+    if (decision === 'SAFE_TO_CLICK') decisionClass += ' safe';
+    else if (decision === 'DO_NOT_CLICK') decisionClass += ' danger';
+    else decisionClass += ' caution';
+
+    const formattedDecision = decision ? decision.replace(/_/g, ' ') : 'ANALYSIS COMPLETE';
+
     return (
-        <div style={{
-            marginTop: '2rem',
-            borderLeft: '4px solid var(--accent-cyber)',
-            background: 'rgba(0, 217, 247, 0.05)',
-            padding: '1.5rem',
-            position: 'relative',
-            overflow: 'hidden'
-        }}>
-            <div style={{
-                position: 'absolute',
-                top: 0,
-                right: 0,
-                background: 'var(--accent-cyber)',
-                color: 'var(--bg-primary)',
-                padding: '0.2rem 0.5rem',
-                fontSize: '0.7rem',
-                fontWeight: 'bold'
-            }}>
-                SECURITY ANALYSIS
+        <div className="nd-card" style={{ background: 'var(--nothing-bg)', border: 'none', boxShadow: 'none', padding: '0', marginTop: '2rem' }}>
+            <div className="nd-label">INTELLIGENCE SUMMARY</div>
+
+            <div className={decisionClass}>
+                {formattedDecision}
             </div>
 
-            <h3 style={{ color: 'var(--accent-cyber)', marginTop: 0 }}>INTELLIGENCE SUMMARY</h3>
+            <p style={{ fontSize: '1.1rem', lineHeight: '1.6', marginBottom: '2rem' }}>
+                {explanation}
+            </p>
 
-            <div style={{ lineHeight: '1.6', fontSize: '1.05rem' }}>
-                {aiAnalysis.explanation}
-            </div>
-
-            {aiAnalysis.score !== undefined && (
-                <div style={{ marginTop: '1rem', fontSize: '0.9rem', color: 'var(--text-muted)' }}>
-                    Confidence Score: <span style={{ color: 'var(--text-primary)' }}>{aiAnalysis.score}/100</span>
+            {alternatives && alternatives.length > 0 && (
+                <div>
+                    <div className="nd-label">SAFE ALTERNATIVES</div>
+                    <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+                        {alternatives.map((alt, index) => (
+                            <a
+                                key={index}
+                                href={alt.startsWith('http') ? alt : `https://${alt}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                style={{
+                                    background: 'var(--nothing-white)',
+                                    padding: '0.5rem 1rem',
+                                    borderRadius: '30px',
+                                    textDecoration: 'none',
+                                    color: 'var(--nothing-black)',
+                                    border: '1px solid var(--nothing-black)',
+                                    fontSize: '0.9rem',
+                                    display: 'flex',
+                                    alignItems: 'center'
+                                }}
+                            >
+                                <span style={{ marginRight: '5px', color: 'var(--nothing-green)' }}>●</span> {alt}
+                            </a>
+                        ))}
+                    </div>
                 </div>
             )}
         </div>

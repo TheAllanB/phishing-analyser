@@ -32,3 +32,7 @@ app.include_router(analyze.router, prefix="/api", tags=["Analysis"])
 @app.get("/")
 def read_root():
     return {"status": "Phishing Analyzer Operational", "version": "1.0.0"}
+
+# DEBUG: Print routes
+for route in app.routes:
+    print(f"Route: {route.path} {route.methods}")

@@ -13,11 +13,16 @@ class AIEngine:
         else:
             print(f"AI Engine Configured (Groq). Key length: {len(api_key)}")
             self.client = Groq(api_key=api_key)
-            self.model_name = "llama-3.1-8b-instant"
+            self.model_name = "llama-3.3-70b-versatile"
 
     async def analyze_url(self, url: str, signals: dict, risk_score: int) -> Optional[AIExplanation]:
         if not self.client:
-            return AIExplanation(score=risk_score, explanation="AI Analysis unavailable (Missing API Key).")
+            return AIExplanation(
+                score=risk_score, 
+                explanation="AI Analysis unavailable (Missing API Key).",
+                decision="CAUTION",
+                alternatives=[]
+            )
             
         print(f"Analyzing URL with AI (Groq): {url}")
 
@@ -29,20 +34,16 @@ class AIEngine:
         - Automated Risk Score: {risk_score}/100 (where 0 is Malicious, 100 is Safe)
         
         Task:
-        1. Determine your own Safety Score (0-100) based on the URL structure and context.
-        2. Write a verbose, ~100 word explanation about why the url is safe/unsafe, what attack were perpetuated (if any), or why it looks legitimate.
-        3. Be decisive and focus on security implications.
+        1. VALIDATE: Determine if the URL is Phishing, Suspicious, or Safe.
+        2. DECIDE: clear decision from ["SAFE_TO_CLICK", "CAUTION", "DO_NOT_CLICK"]
+        3. EXPLAIN: concise, jargon-free 1-2 sentences.
+        4. ALTERNATIVES: If the URL is phishing a brand (e.g. g0ogle.com), provide the legitimate URL (e.g. google.com). If it's a generic site or safe, return empty list.
         
-        IMPORTANT: output valid JSON only. format: {{ "score": <int>, "explanation": "<string>" }}
+        IMPORTANT: output valid JSON only. 
+        Format: {{ "score": <int>, "decision": "<string>", "explanation": "<string>", "alternatives": ["<url>"] }}
         """
 
         try:
-            # Run blocking Groq call in a thread to allow async functionality
-            # Groq Python client is synchronous by default unless using AsyncGroq (not standard in every env yet, checking docs implied simple switch)
-            # We'll use the sync client wrapped in to_thread for simplicity or AsyncGroq if available.
-            # Let's assume standard sync pattern for safety or check if AsyncGroq is installed.
-            # To be safe and fast, we'll wrap the sync call.
-            
             def get_groq_response():
                 chat_completion = self.client.chat.completions.create(
                     messages=[
@@ -54,7 +55,7 @@ class AIEngine:
                     model=self.model_name,
                     response_format={"type": "json_object"},
                     max_tokens=300,
-                    temperature=0.3, # Low temp for deterministic outputs
+                    temperature=0.1, 
                 )
                 return chat_completion.choices[0].message.content
 
@@ -65,9 +66,16 @@ class AIEngine:
             
             return AIExplanation(
                 score=result.get("score", risk_score),
-                explanation=result.get("explanation", "Could not generate explanation.")
+                explanation=result.get("explanation", "Could not generate explanation."),
+                decision=result.get("decision", "CAUTION"),
+                alternatives=result.get("alternatives", [])
             )
             
         except Exception as e:
             print(f"Groq Engine Error Details: {e}")
-            return AIExplanation(score=risk_score, explanation="AI Analysis failed due to an error.")
+            return AIExplanation(
+                score=risk_score, 
+                explanation="AI Analysis failed due to an error.",
+                decision="CAUTION",
+                alternatives=[]
+            )

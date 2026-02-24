@@ -1,61 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=DotGothic16&family=Inter:wght@300;400;600&display=swap');
+
 :root {
-  --bg-primary: #050505;
-  --bg-secondary: #0a0a0a;
-  --bg-card: #111111;
-  
-  --text-primary: #e0e0e0;
-  --text-secondary: #a0a0a0;
-  --text-muted: #555555;
-  
-  --accent-safe: #00ff9d;
-  --accent-suspicious: #ffbd2e;
-  --accent-malicious: #ff2e2e;
-  --accent-cyber: #00d9f7;
-  
-  --font-mono: 'Courier New', Courier, monospace;
-  --border-color: #333;
+  --nothing-black: #000000;
+  --nothing-white: #ffffff;
+  --nothing-red: #D71921;
+  --nothing-grey: #808080;
+  --nothing-bg: #EAEAEA;
+
+  --font-dot: 'DotGothic16', sans-serif;
+  --font-sans: 'Inter', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  padding: 0;
+  background-color: var(--nothing-bg);
+  color: var(--nothing-black);
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
-}
-
-.cyber-container {
-  max-width: 1200px;
+.nd-container {
+  max-width: 600px;
   margin: 0 auto;
-  padding: 2rem;
+  padding: 2rem 1rem;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
-.glitch-text {
+.nd-header {
+  margin-bottom: 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.nd-title {
+  font-family: var(--font-dot);
+  font-size: 2rem;
+  margin: 0;
+  letter-spacing: -1px;
+  line-height: 1;
+}
+
+.nd-status {
+  font-family: var(--font-dot);
+  font-size: 0.8rem;
+  color: var(--nothing-grey);
   text-transform: uppercase;
-  letter-spacing: 2px;
-  text-shadow: 0 0 5px rgba(0, 217, 247, 0.5);
 }
 
-.cyber-input {
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-color);
-  color: var(--text-primary);
-  padding: 1rem;
-  font-family: var(--font-mono);
+.nd-status::before {
+  content: "●";
+  color: var(--nothing-red);
+  margin-right: 5px;
+}
+
+.nd-input-group {
+  position: relative;
+  margin-bottom: 2rem;
+}
+
+.nd-input {
   width: 100%;
-  box-sizing: border-box;
-  transition: all 0.3s ease;
-}
-
-.cyber-input:focus {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid var(--nothing-black);
+  padding: 1rem 0;
+  font-family: var(--font-dot);
+  font-size: 1.2rem;
+  color: var(--nothing-black);
   outline: none;
-  border-color: var(--accent-cyber);
-  box-shadow: 0 0 10px rgba(0, 217, 247, 0.2);
 }
 
 .cyber-btn {
