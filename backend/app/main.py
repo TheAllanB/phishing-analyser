@@ -13,6 +13,7 @@ app = FastAPI(title="Phishing URL Analyzer", version="1.0.0")
 origins = [
     "http://localhost:5173", # Vite default
     "http://127.0.0.1:5173",
+    "http://localhost:8001",
     os.getenv("FRONTEND_URL"),
 ]
 # Filter out None values
